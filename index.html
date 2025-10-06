@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Key Smasher 3000 - GitHub Edition</title>
+<style>
+body { font-family: Arial, sans-serif; text-align: center; background: #1a1a1a; color: #fff; padding: 20px; }
+input { padding: 10px; font-size: 16px; width: 300px; }
+button { padding: 10px 20px; background: #ff4444; border: none; color: #fff; cursor: pointer; margin-left: 10px; }
+button:hover { background: #ff6666; }
+#result { margin-top: 20px; font-size: 18px; }
+.instructions { background: #333; padding: 10px; margin: 20px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<h1>🔥 Key Smasher 3000 - Running in GitHub! 🔥</h1>
+<div class="instructions">
+<p><strong>Local Mode:</strong> Run <code>python app.py</code> locally, then use this page.</p>
+<p><strong>Codespaces:</strong> Open Codespace, run server, forward port 5000.</p>
+</div>
+<form id="keyForm">
+<input type="text" id="keys" placeholder="Type keys (e.g., 'hello' or 'ctrl+v')" required>
+<button type="submit">💥 Inject Keys</button>
+</form>
+<p id="result">Ready to smash? Enter keys above!</p>
+    <script>
+        // Detect if running locally or via Pages
+        const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+        const backendUrl = isLocal ? 'http://localhost:5000' : 'http://localhost:5000'; // Adjust for Codespace port
+
+        document.getElementById('keyForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const keys = document.getElementById('keys').value;
+            try {
+                const response = await fetch(`${backendUrl}/press`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ keys })
+                });
+                const result = await response.text();
+                document.getElementById('result').innerText = result;
+                document.getElementById('keys').value = ''; // Clear input
+            } catch (err) {
+                document.getElementById('result').innerText = `❌ Error: ${err.message}. Is the Python server running?`;
+            }
+        });
+    </script>
+</body>
+</html>
